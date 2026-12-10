@@ -3,6 +3,8 @@ export type ProjectFilterCategory = 'All' | 'Web & Backend' | 'IoT' | 'Analytics
 export interface ProjectItem {
   id: string;
   title: string;
+  tagline?: string;
+  featured?: boolean;
   tags: string[];
   categories: Exclude<ProjectFilterCategory, 'All'>[];
   description: string;
@@ -10,6 +12,7 @@ export interface ProjectItem {
   imageUrl: string;
   imageAlt: string;
   githubUrl: string;
+  liveDemoUrl?: string;
 }
 
 export interface SkillCategory {
@@ -84,6 +87,23 @@ export const PROJECT_FILTERS: ProjectFilterCategory[] = [
 ];
 
 export const PROJECTS: ProjectItem[] = [
+  {
+    id: 'campus-voice',
+    title: 'CampusVoice',
+    tagline: 'Student Feedback & Campus Issue Resolution Platform',
+    featured: true,
+    tags: ['HTML', 'CSS', 'JavaScript', 'Firebase / Supabase'],
+    categories: ['Web & Backend'],
+    description:
+      'A centralized web platform built for university students to report campus issues, submit feedback, upvote community concerns, and track resolution status transparently with campus administration.',
+    architectureSummary:
+      'Structured around student issue submission, community upvoting, and transparent status tracking workflows between students and campus administration using a responsive web frontend with cloud backend persistence.',
+    imageUrl: '/src/assets/images/project_campus_voice.svg',
+    imageAlt:
+      'Dark-mode interface visualization of CampusVoice student feedback and issue resolution tracking',
+    githubUrl: 'https://github.com/gaganmanjunath01-oss/CampusVoice',
+    liveDemoUrl: '',
+  },
   {
     id: 'smart-road-traffic',
     title: 'Smart Road and Traffic Management System',
